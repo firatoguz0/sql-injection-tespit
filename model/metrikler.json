@@ -1,0 +1,60 @@
+{
+  "en_iyi": "Logistic Regression",
+  "secilme_nedeni": "Çapraz doğrulamada en yüksek ve en kararlı F1 değerini verdi. Test kümesinde de duyarlılığı ve F1 değeri en yüksek model oldu. Elle hazırlanan 30 saldırının tamamını yakaladı.",
+  "egitim_kaydi": 24134,
+  "test_kaydi": 6034,
+  "sinama_kaydi": 60,
+  "modeller": [
+    {
+      "ad": "Naive Bayes",
+      "dogruluk": 0.9862,
+      "kesinlik": 0.9802,
+      "duyarlilik": 0.9832,
+      "f1": 0.9817,
+      "cv_f1": 0.9172,
+      "cv_std": 0.1051,
+      "tn": 3728,
+      "fp": 45,
+      "fn": 38,
+      "tp": 2223,
+      "sinama_yanlis_alarm": 4,
+      "sinama_kacirilan": 6,
+      "egitim_sn": 2.6834,
+      "sorgu_ms": 1.7283
+    },
+    {
+      "ad": "Logistic Regression",
+      "dogruluk": 0.9945,
+      "kesinlik": 0.9982,
+      "duyarlilik": 0.9872,
+      "f1": 0.9927,
+      "cv_f1": 0.997,
+      "cv_std": 0.0009,
+      "tn": 3769,
+      "fp": 4,
+      "fn": 29,
+      "tp": 2232,
+      "sinama_yanlis_alarm": 2,
+      "sinama_kacirilan": 0,
+      "egitim_sn": 3.054,
+      "sorgu_ms": 0.6637
+    },
+    {
+      "ad": "Random Forest",
+      "dogruluk": 0.9919,
+      "kesinlik": 0.9991,
+      "duyarlilik": 0.9792,
+      "f1": 0.9891,
+      "cv_f1": 0.9961,
+      "cv_std": 0.0017,
+      "tn": 3771,
+      "fp": 2,
+      "fn": 47,
+      "tp": 2214,
+      "sinama_yanlis_alarm": 0,
+      "sinama_kacirilan": 7,
+      "egitim_sn": 4.9731,
+      "sorgu_ms": 42.7353
+    }
+  ]
+}

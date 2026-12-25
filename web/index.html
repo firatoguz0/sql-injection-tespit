@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Injection Tespit</title>
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <div class="ic">
+    <h1>SQL Injection Tespit</h1>
+    <nav aria-label="Ekranlar">
+      <a href="#girdi">Girdi Analiz</a>
+      <a href="#sonuc">Analiz Sonuç</a>
+      <a href="#modeller">Model Performans</a>
+      <a href="#gecmis">Analiz Geçmişi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ic">
+  <section id="ekran-girdi">
+    <h2>Sorguyu girin</h2>
+    <p class="aciklama">Yazarken risk anlık olarak değerlendirilir. Sorgular çalıştırılmaz, yalnızca metin olarak incelenir.</p>
+    <form id="form">
+      <div class="kutu" id="kutu">
+        <label class="gizli" for="sorgu">İncelenecek sorgu</label>
+        <textarea id="sorgu" rows="6" maxlength="5000" spellcheck="false" autocomplete="off" placeholder="Örneğin: SELECT * FROM users WHERE id = 7"></textarea>
+        <div class="canli">
+          <svg class="alarm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.8 20.5h20.4L12 3Z"/><path class="cizgi" d="M12 10v5M12 17.6v.4"/></svg>
+          <span id="canli-metin" role="status">Değerlendirme için yazmaya başlayın.</span>
+          <span id="canli-oran"></span>
+          <div class="cubuk"><div id="canli-cubuk"></div></div>
+        </div>
+      </div>
+      <p class="hata" id="girdi-hata" role="alert"></p>
+      <button class="ana" type="submit">Analiz et</button>
+      <span class="ipucu">Ctrl + Enter</span>
+    </form>
+    <h3>Örnekler</h3>
+    <div id="ornekler"></div>
+  </section>
+
+  <section id="ekran-sonuc" hidden></section>
+  <section id="ekran-modeller" hidden></section>
+
+  <section id="ekran-gecmis" hidden>
+    <h2>Analiz geçmişi</h2>
+    <div class="araclar">
+      <label class="gizli" for="ara">Geçmişte ara</label>
+      <input id="ara" type="search" placeholder="Sorgularda ara">
+      <div class="filtre" role="group" aria-label="Sonuç türü">
+        <button type="button" data-sonuc="tumu" aria-pressed="true">Tümü</button>
+        <button type="button" data-sonuc="saldiri" aria-pressed="false">Saldırı</button>
+        <button type="button" data-sonuc="guvenli" aria-pressed="false">Güvenli</button>
+      </div>
+      <button type="button" class="sil" id="temizle">Geçmişi temizle</button>
+    </div>
+    <p class="aciklama" id="gecmis-ozet" role="status"></p>
+    <div id="gecmis-liste"></div>
+  </section>
+</main>
+
+<dialog id="onay" aria-labelledby="onay-baslik">
+  <h2 id="onay-baslik">Geçmiş temizlensin mi?</h2>
+  <p id="onay-metin"></p>
+  <form method="dialog">
+    <button value="vazgec" autofocus>Vazgeç</button>
+    <button value="sil" class="sil dolu">Tümünü sil</button>
+  </form>
+</dialog>
+<script src="uygulama.js"></script>
+</body>
+</html>
